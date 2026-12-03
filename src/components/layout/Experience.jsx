@@ -5,14 +5,23 @@ import ExpChart from '../charts/ExpChart';
 function Experience({ exp }) {
 
     //seniority calculation
-    const dateDifferenceInYears = (dateInitial, dateFinal) => {
-        if (!dateInitial || !dateFinal) return 0;
-        return Math.max(
-            dateFinal.getFullYear() - dateInitial.getFullYear() -
-            (dateFinal.getMonth() < dateInitial.getMonth() ||
-                (dateFinal.getMonth() === dateInitial.getMonth() && dateFinal.getDate() < dateInitial.getDate()) ? -1 : 0),
-            0
-        );
+    const formatExperienceDuration = (dateInitial, dateFinal) => {
+        if (!dateInitial || !dateFinal) return '0 months';
+
+        const monthDifference =
+            (dateFinal.getFullYear() - dateInitial.getFullYear()) * 12 +
+            dateFinal.getMonth() - dateInitial.getMonth() -
+            (dateFinal.getDate() < dateInitial.getDate() ? 1 : 0);
+        const totalMonths = Math.max(monthDifference, 0);
+        const years = Math.floor(totalMonths / 12);
+        const months = totalMonths % 12;
+
+        if (years === 0) return `${months} ${months === 1 ? 'month' : 'months'}`;
+
+        const yearLabel = `${years} ${years === 1 ? 'year' : 'years'}`;
+        return months > 0
+            ? `${yearLabel} ${months} ${months === 1 ? 'month' : 'months'}`
+            : yearLabel;
     };
     return (
         <>
@@ -56,10 +65,10 @@ function Experience({ exp }) {
                                     <div className='experience__years'>
                                         {
                                             expJson.start_date
-                                                ? `${dateDifferenceInYears(
+                                                ? formatExperienceDuration(
                                                     new Date(expJson.start_date),
                                                     expJson.end_date === 'Currently' ? new Date() : new Date(expJson.end_date)
-                                                )} years`
+                                                )
                                                 : 'N/A'
                                         }
                                     </div>
@@ -102,7 +111,7 @@ function Experience({ exp }) {
                                         )}
                                     </div>
 
-                                    <div >
+                                    <div className='experience__skills'>
                                         <ul className='chips__container'>
                                             {expJson.skills.map((skills, index) => (
                                                 <li key={index} className="chip">
