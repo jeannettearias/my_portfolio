@@ -23,6 +23,122 @@ function Experience({ exp }) {
             ? `${yearLabel} ${months} ${months === 1 ? 'month' : 'months'}`
             : yearLabel;
     };
+
+    const renderExperienceCards = (experiences) => experiences.map((expJson, index) => (
+        <article key={`${expJson.company}-${index}`} className='container__article'>
+            <img className="line" src='images/Line.png' />
+            <div className='time-line'>
+
+                <article className='Down__content'>
+                    <div className='left__experience'>
+                        <div className='header__content'>
+                            <img className='logo' src={import.meta.env.BASE_URL + expJson.logo} />
+                            <img className='divider' src="images/Divider.png" />
+                            <div className='dates'>
+                                <div className='experience__years'>
+                                    {
+                                        expJson.start_date
+                                            ? formatExperienceDuration(
+                                                new Date(expJson.start_date),
+                                                expJson.end_date === 'Currently' ? new Date() : new Date(expJson.end_date)
+                                            )
+                                            : 'N/A'
+                                    }
+                                </div>
+                                <time className='date'>{expJson.start_date} - {expJson.end_date}</time>
+                                <legend className='location'>{expJson.location}</legend>
+                            </div>
+                        </div>
+                        <div className='down__content'>
+                            <h3 className='company__card'>{expJson.company}</h3>
+
+                            {Array.isArray(expJson.description) ? (
+                                <ul className='description__list'>
+                                    {expJson.description.map((item, idx) => (
+                                        <li className='item__list' key={idx}>{item}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <ul className='description__list'>
+                                    {expJson.description.split('. ').map((item, idx) => (
+                                        item.trim() && <li className='item__list' key={idx}>{item.trim()}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            {expJson.projects && (
+                                <ul className='description__list'>
+                                    {expJson.projects.map((project, idx) => (
+                                        <li key={idx} className='project__item'>
+                                            <h4 className='project__title'>{project.title} | {project.Year}</h4>
+                                            <ul>
+                                                <li className='item__link'><p>{project.description}</p></li>
+                                                <li className='item__link'>
+                                                    <a href={project.link} target='_blank' rel='noopener noreferrer'>{project.link}</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+
+                        <div className='experience__skills'>
+                            <ul className='chips__container'>
+                                {expJson.skills.map((skill, idx) => (
+                                    <li key={idx} className="chip">{skill}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                    <div className='right__experience'>
+                        <div className='down__cards'>
+                            <div className="card1">
+                                <button className='Button-primary'>
+                                    <img className='user_logo' src="images/icons/Button/User.svg" />
+                                </button>
+                                <div className='alignment'>
+                                    <legend className='text__card1'>{expJson.role}</legend>
+                                </div>
+                            </div>
+                            <div className='card2'>
+                                <button className='Button-primary'>
+                                    <img className='user_logo' src="images/icons/Button/House.svg" />
+                                </button>
+                                <div className='alignment'>
+                                    <legend className='text__card2'>{expJson.location_type}</legend>
+                                </div>
+                            </div>
+                            <div className="card3">
+                                <button className='Button-primary'>
+                                    <img className='user_logo' src="images/icons/Button/Clock.svg" />
+                                </button>
+                                <div className='alignment'>
+                                    <legend className='text__card3'>{expJson.employment_type}</legend>
+                                </div>
+                            </div>
+                        </div>
+                        <ExpChart expChart={expJson} />
+                    </div>
+                </article>
+            </div>
+        </article>
+    ));
+
+    const pmExperiences = exp.filter((experience) =>
+        /\b(project manager|agile lead|scrum master)\b/i.test(experience.role)
+    );
+    const productOwnerExperiences = exp.filter((experience) =>
+        /\bproduct owner\b/i.test(experience.role)
+    );
+    const qaExperiences = exp.filter((experience) => {
+        const description = Array.isArray(experience.description)
+            ? experience.description.join(' ')
+            : experience.description;
+        const searchableText = [experience.role, description, ...(experience.skills || [])].join(' ');
+
+        return /\b(qa|qc|quality assurance|quality control|test|testing)\b/i.test(searchableText);
+    });
+
     return (
         <>
             <section className='hero__section'>
@@ -48,120 +164,19 @@ function Experience({ exp }) {
             <div className='margin__title__container'>
                 <h1 className='margin__title'>Experience</h1>
             </div>
-            <section className='container__section'>
-                {exp.map((expJson, index) => (
-                    <article key={index}
-                        className='container__article'>
-                        <img className="line"
-                            src='images/Line.png' />
-                        <div className='time-line'>
-                            <div className='header__content'>
-                                <img className='logo'
-                                    src={import.meta.env.BASE_URL + expJson.logo}
-                                ></img>
-                                <img className='divider'
-                                    src="images/Divider.png" />
-                                <div className='dates'>
-                                    <div className='experience__years'>
-                                        {
-                                            expJson.start_date
-                                                ? formatExperienceDuration(
-                                                    new Date(expJson.start_date),
-                                                    expJson.end_date === 'Currently' ? new Date() : new Date(expJson.end_date)
-                                                )
-                                                : 'N/A'
-                                        }
-                                    </div>
-                                    <time className='date'>{expJson.start_date} - {expJson.end_date}</time>
-                                    <legend className='location'>{expJson.location}</legend>
-                                </div>
-                            </div>
-                            <article className='Down__content'>
-                                <div className='left__experience'>
-                                    <div className='down__content'>
-                                        <h3 className='company__card'>{expJson.company}</h3>
-
-                                        {Array.isArray(expJson.description) ? (
-                                            <ul className='description__list'>
-                                                {expJson.description.map((item, idx) => (
-                                                    <li className='item__list' key={idx}>{item}</li>
-                                                ))}
-                                            </ul>
-                                        ) : (
-                                            <ul className='description__list'>
-                                                {expJson.description.split('. ').map((item, idx) => (
-                                                    item.trim() && <li className='item__list' key={idx}>{item.trim()}</li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                        {expJson.projects && (
-                                            <ul className='description__list'>
-                                                {expJson.projects.map((project, idx) => (
-                                                    <li key={idx} className='project__item'>
-                                                        <h4 className='project__title'>{project.title} | {project.Year}</h4>
-                                                        <ul >
-                                                            <li className='item__link'><p>{project.description}</p></li>
-                                                            <li className='item__link'>
-                                                                <a href={project.link} target='_blank' rel='noopener noreferrer'>{project.link}</a>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </div>
-
-                                    <div className='experience__skills'>
-                                        <ul className='chips__container'>
-                                            {expJson.skills.map((skills, index) => (
-                                                <li key={index} className="chip">
-                                                    {skills}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div className='right__experience'>
-                                    <div className='down__cards'>
-                                        <div className="card1">
-                                            <button className='Button-primary'>
-                                                <img className='user_logo'
-                                                    src="images/icons/Button/User.svg" />
-                                            </button>
-                                            <div className='alignment'>
-                                                <legend className='text__card1' >{expJson.role}</legend>
-                                            </div>
-
-                                        </div>
-                                        <div className='card2'>
-                                            <button className='Button-primary'>
-                                                <img className='user_logo'
-                                                    src="images/icons/Button/House.svg" />
-                                            </button>
-                                            <div className='alignment'>
-                                                <legend className='text__card2'>{expJson.location_type}</legend>
-                                            </div>
-
-                                        </div>
-                                        <div className="card3">
-                                            <button className='Button-primary'>
-                                                <img className='user_logo'
-                                                    src="images/icons/Button/Clock.svg" />
-                                            </button>
-                                            <div className='alignment'>
-                                                <legend className='text__card3'>{expJson.employment_type}</legend>
-                                            </div>
-
-
-                                        </div>
-                                    </div>
-                                    <ExpChart expChart={expJson}
-                                    />
-                                </div>
-                            </article>
-                        </div>
-                    </article>
-                ))}
+            <section className='experience__section'>
+                <section className='container__section'>
+                    <h2 className='section__title'>Product Owner & Business Analyst</h2>
+                    {renderExperienceCards(productOwnerExperiences)}
+                </section>
+                <section className='container__section container__PM_section'>
+                    <h2 className='section__title'>Project Manager</h2>
+                    {renderExperienceCards(pmExperiences)}
+                </section>
+                <section className='container__section container__QA_section'>
+                    <h2 className='section__title'>Quality Assurance</h2>
+                    {renderExperienceCards(qaExperiences)}
+                </section>
             </section>
         </>
     );

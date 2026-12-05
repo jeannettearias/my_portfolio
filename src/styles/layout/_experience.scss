@@ -114,13 +114,21 @@
 .container__section {
   display: flex;
   flex-direction: space-between;
-  padding: 0px 72px 0px;
+  padding: 20px 72px 0px;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
   align-self: stretch;
   border-radius: 24px;
   background: rgba(216, 160, 230, 0.1);
+}
+
+.container__PM_section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: stretch;
 }
 
 .container__article {
@@ -195,6 +203,14 @@
 
   color: var(--color-neutral-100, #fff);
   font: var(--font-Body-B-2);
+}
+
+/////////////////////////// titles additional sections ////////////////////////////
+.section__title {
+  align-self: stretch;
+
+  color: var(--color-neutral-100, #fff);
+  font: var(--font-headings-H-3);
 }
 
 //////// description ////////////
