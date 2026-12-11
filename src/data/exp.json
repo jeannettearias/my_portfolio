@@ -39,7 +39,7 @@
     },
     {
         "company": "ALTEN Spain",
-        "logo": "images/icons/Alten_logo.svg",
+        "logo": "images/icons/logo-vector-alten.jpg",
         "location": "Barcelona, Spain",
         "location_type": "Hybrid",
         "role": "Product Owner",
@@ -74,7 +74,7 @@
     },
     {
         "company": "CITI",
-        "logo": "images/icons/citi_logo.png",
+        "logo": "images/icons/Citi.svg.webp",
         "location": "Santiago, Chile",
         "location_type": "Hybrid",
         "role": "Product Owner",
@@ -122,7 +122,7 @@
     },
     {
         "company": "2Brains",
-        "logo": "images/icons/2brains_logo.png",
+        "logo": "images/icons/2brainslat_logo.jpeg",
         "location": "Santiago, Chile",
         "location_type": "Remote",
         "role": "Scrum master",
@@ -168,7 +168,7 @@
     },
     {
         "company": "FALABELLA TECHNOLOGY",
-        "logo": "images/icons/falabella_logo.png",
+        "logo": "images/icons/saci_falabella_logo.jpeg",
         "location": "Santiago, Chile",
         "location_type": "Hybrid",
         "role": "Project Manager",
@@ -202,5 +202,94 @@
         "project_picture": "N/A",
         "graphic_flag": true,
         "image": "images/icons/thumbs_UP_icon.svg"
+    },
+    {
+        "company": "MOBIUS S.A.",
+        "logo": "images/icons/mobius_sa_logo.jpeg",
+        "location": "Santiago, Santiago Metropolitan Region, Chile",
+        "location_type": "On-site",
+        "role": "Quality Assurance Engineer",
+        "employment_type": "Full-time",
+        "start_date": "Sep 2012",
+        "end_date": "Sep 2014",
+        "description": "Prepared test environments on Linux and Windows. Created manual and automated test cases for web applications using C# in Visual Studio 2010 and Selenium. Contributed to the company's process improvement team. Supported requirements definition and acceptance criteria from a QA perspective. Facilitated Agile ceremonies and helped unblock delivery bottlenecks.",
+        "skills": [
+            "Quality Control",
+            "SCRUM",
+            "C#",
+            "Selenium",
+            "Manual Testing",
+            "Automated Testing"
+        ]
+    },
+    {
+        "company": "Sentra Software House Ltda.",
+        "logo": "images/icons/sentra_software_house_ltda_logo.jpeg",
+        "location": "Santiago Metropolitan Area, Chile",
+        "location_type": "On-site",
+        "role": "Process and Product Quality Assurance",
+        "employment_type": "Full-time",
+        "start_date": "Aug 2011",
+        "end_date": "Oct 2012",
+        "description": "Provided process and product quality assurance for SMU, including maintenance requirements. Administered IBM Rational ClearQuest. Reviewed documentation across maintenance and improvement processes. Generated management indicators and proposed improvements to procedures, management tools, and quality-area processes.",
+        "skills": [
+            "Quality Control",
+            "Quality Assurance",
+            "Process Improvement",
+            "IBM Rational ClearQuest"
+        ]
+    },
+    {
+        "company": "Ki Teknology",
+        "logo": "images/icons/KI_logo.jpeg",
+        "location": "Santiago Metropolitan Area, Chile",
+        "location_type": "On-site",
+        "role": "Quality Lead",
+        "employment_type": "Full-time",
+        "start_date": "Dec 2009",
+        "end_date": "Aug 2011",
+        "description": "Led a testing team. Developed procedures to improve iterative and incremental software development using RUP and to improve product quality. Monitored and controlled projects, resource allocation, and indicators. Supported internal audits for CMMI Level 3 certification.",
+        "skills": [
+            "CMMI",
+            "Quality Assurance",
+            "Test Management",
+            "Process Improvement",
+            "Internal Audits"
+        ]
+    },
+    {
+        "company": "Ciclo2 Tecnologia",
+        "logo": "images/icons/no_logo.jpg",
+        "location": "Santiago, Santiago Metropolitan Region, Chile",
+        "location_type": "On-site",
+        "role": "Quality Assurance Project Manager",
+        "employment_type": "Full-time",
+        "start_date": "Oct 2006",
+        "end_date": "Nov 2009",
+        "description": "Worked as Project Quality Manager, monitoring project quality and value, managing project and resource allocation, tracking indicators, and supporting internal audits for CMMI Level 3 certification.",
+        "skills": [
+            "Leadership",
+            "Quality Management",
+            "CMMI",
+            "Project Management"
+        ]
+    },
+    {
+        "company": "Tata Consultancy Services",
+        "logo": "images/icons/tata_consultancy_services_logo.jpeg",
+        "location": "Chile",
+        "location_type": "On-site",
+        "role": "Quality Assurance Analyst",
+        "employment_type": "Freelance",
+        "start_date": "2004",
+        "end_date": "2006",
+        "description": "Designed and executed functional tests across several projects over two years. Supported and coordinated the quality-area team.",
+        "skills": [
+            "Quality Assurance",
+            "Quality Control",
+            "Functional Testing",
+            "Test Execution",
+            "Team Coordination"
+        ]
     }
 ]

@@ -165,8 +165,9 @@
 }
 
 .logo {
-  width: 110px;
-  height: 40px;
+  width: 100%;
+  height: auto;
+  max-height: 4rem;
   flex-shrink: 0;
 
   background-color: var(--color-neutral-100);
