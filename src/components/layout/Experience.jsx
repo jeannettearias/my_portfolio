@@ -4,6 +4,14 @@ import ExpChart from '../charts/ExpChart';
 
 function Experience({ exp }) {
 
+    //Include an If to include the company__card title if the logo is not available
+    const renderNoLogoTitle = (company, logo) => {
+        if (logo === 'images/icons/no_logo.jpg' || !logo) {
+            return <h3 className='company__card'>{company}</h3>;
+        }
+        return null;
+    }
+
     //seniority calculation
     const formatExperienceDuration = (dateInitial, dateFinal) => {
         if (!dateInitial || !dateFinal) return '0 months';
@@ -32,7 +40,14 @@ function Experience({ exp }) {
                 <article className='Down__content'>
                     <div className='left__experience'>
                         <div className='header__content'>
-                            <img className='logo' src={import.meta.env.BASE_URL + expJson.logo} />
+                            <div className='logo-container'>
+                                <h3 className='company__card'>
+                                    {renderNoLogoTitle(expJson.company, expJson.logo)}
+                                </h3>
+                                {expJson.logo && (
+                                    <img className='logo' src={import.meta.env.BASE_URL + expJson.logo} />
+                                )}
+                            </div>
                             <img className='divider' src="images/Divider.png" />
                             <div className='dates'>
                                 <div className='experience__years'>
@@ -50,7 +65,7 @@ function Experience({ exp }) {
                             </div>
                         </div>
                         <div className='down__content'>
-                            <h3 className='company__card'>{expJson.company}</h3>
+
 
                             {Array.isArray(expJson.description) ? (
                                 <ul className='description__list'>
@@ -130,14 +145,9 @@ function Experience({ exp }) {
     const productOwnerExperiences = exp.filter((experience) =>
         /\bproduct owner\b/i.test(experience.role)
     );
-    const qaExperiences = exp.filter((experience) => {
-        const description = Array.isArray(experience.description)
-            ? experience.description.join(' ')
-            : experience.description;
-        const searchableText = [experience.role, description, ...(experience.skills || [])].join(' ');
-
-        return /\b(qa|qc|quality assurance|quality control|test|testing)\b/i.test(searchableText);
-    });
+    const qaExperiences = exp.filter((experience) =>
+        /\b(qa|qc|quality assurance|quality control|quality lead|test|testing|tester)\b/i.test(experience.role)
+    );
 
     return (
         <>

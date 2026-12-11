@@ -11,6 +11,8 @@ function ExpChart({ expChart }) {
         expChart.data.length === 0 ||
         expChart.graphic_flag !== true
     ) {
+        if (!expChart?.project_picture || expChart.project_picture === 'N/A') return null;
+
         return (
             <img
                 className="project-image"
@@ -68,7 +70,6 @@ function ExpChart({ expChart }) {
                     }
                 }
         ],
-
 
         legend: {
             enabled: false
