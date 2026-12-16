@@ -14,7 +14,12 @@
             "Confluence",
             "Scrum",
             "high-level estimation",
-            "Roadmapping"
+            "Roadmapping",
+            "Requirements Analysis",
+            "Product Backlog Management",
+            "Stakeholder Management",
+            "Product Strategy",
+            "Team Leadership"
         ],
         "achievement_title": "Cycle time & Throughput",
         "goal_description": "Throughput Time Period / Number of completed items​",
@@ -53,7 +58,10 @@
             "Business Analysis",
             "Agile",
             "Requirements Analysis",
-            "Roadmapping"
+            "Roadmapping",
+            "Process Modeling",
+            "Epic & Feature Prioritization",
+            "User Story Refinement"
         ],
         "achievement_title": "Project schedule variance",
         "goal_description": "Lowered project schedule variance to less than 1%, ensuring 99% of projects were delivered according to the planned timeline by enforcing strict schedule adherence and proactive resolution of potential delays.​",
@@ -84,12 +92,16 @@
         "description": "At Citi, I worked as a Product Owner in the Product team under the SAFe (Scaled Agile Framework) guidelines for stream value organization and Scrum for team orientation. Transversal tasks before Scrum team assignment included analyzing and understanding the requirements received to involve all impacted tracks required in the scope, coordinating walkthroughs to get the L0 estimations and plan, closely working with Regional PMs and Business stakeholders to plan every ART (Agile Release Train), and building Jira and Confluence dashboards.",
         "skills": [
             "Design Thinking",
-            "Safe",
+            "SAFe",
             "Business Analysis",
             "Requirements Analysis",
             "SCRUM",
             "Product Management",
-            "Leadership"
+            "Leadership",
+            "Agile Release Train (ART) Planning",
+            "Jira",
+            "Confluence",
+            "Stakeholder Management"
         ],
         "achievement_title": "Cycle time & Throughput",
         "goal_description": "Throughput Time Period / Number of completed items​",
@@ -135,7 +147,13 @@
             "Design Thinking",
             "Agile Leadership",
             "SCRUM",
-            "Project Management"
+            "Project Management",
+            "Jira",
+            "Release Management",
+            "Risk Management",
+            "Dependency Management",
+            "Team Coaching",
+            "Performance Metrics"
         ],
         "achievement_title": "Cycle time & Throughput",
         "goal_description": "Throughput Time Period / Number of completed items​",
@@ -182,7 +200,16 @@
             "Project Management",
             "Agile Leadership",
             "Financial Management",
-            "Third-Party Vendor Management"
+            "Third-Party Vendor Management",
+            "Test Strategy",
+            "Smoke Testing",
+            "End-to-End Testing",
+            "Integration Testing",
+            "Defect Management",
+            "PI Planning",
+            "Resource Allocation",
+            "Budgeting & Forecasting",
+            "Team Coaching"
         ],
         "achievement_title": "Cycle time & Throughput",
         "goal_description": "Throughput Time Period / Number of completed items​",
@@ -219,7 +246,10 @@
             "C#",
             "Selenium",
             "Manual Testing",
-            "Automated Testing"
+            "Automated Testing",
+            "Linux & Windows Test Environments",
+            "Acceptance Criteria",
+            "Process Improvement"
         ]
     },
     {
@@ -236,7 +266,10 @@
             "Quality Control",
             "Quality Assurance",
             "Process Improvement",
-            "IBM Rational ClearQuest"
+            "IBM Rational ClearQuest",
+            "Requirements Quality Assurance",
+            "Documentation Review",
+            "Process Metrics"
         ]
     },
     {
@@ -254,7 +287,11 @@
             "Quality Assurance",
             "Test Management",
             "Process Improvement",
-            "Internal Audits"
+            "Internal Audits",
+            "RUP",
+            "Project Monitoring",
+            "Resource Allocation",
+            "Test Team Leadership"
         ]
     },
     {
@@ -271,7 +308,10 @@
             "Leadership",
             "Quality Management",
             "CMMI",
-            "Project Management"
+            "Project Management",
+            "Project Monitoring",
+            "Resource Allocation",
+            "Internal Audits"
         ]
     },
     {

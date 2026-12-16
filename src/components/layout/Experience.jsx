@@ -91,6 +91,13 @@ function Experience({ exp }) {
                                                     <a href={project.link} target='_blank' rel='noopener noreferrer'>{project.link}</a>
                                                 </li>
                                             </ul>
+                                            {Array.isArray(project.skills) && project.skills.length > 0 && (
+                                                <ul className='chips__container'>
+                                                    {project.skills.map((skill, skillIdx) => (
+                                                        <li key={skillIdx} className='chip'>{skill}</li>
+                                                    ))}
+                                                </ul>
+                                            )}
                                         </li>
                                     ))}
                                 </ul>

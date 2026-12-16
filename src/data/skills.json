@@ -25,6 +25,30 @@
             {
                 "skill": "Financial Management",
                 "level": "Intermediate"
+            },
+            {
+                "skill": "Jira",
+                "level": "Advanced"
+            },
+            {
+                "skill": "Confluence",
+                "level": "Advanced"
+            },
+            {
+                "skill": "Modelio",
+                "level": "Intermediate"
+            },
+            {
+                "skill": "Agile Methodologies",
+                "level": "Advanced"
+            },
+            {
+                "skill": "Scrum",
+                "level": "Advanced"
+            },
+            {
+                "skill": "Kanban",
+                "level": "Intermediate"
             }
         ],
         "technical_title": "Web Development",
